@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A practical dictionary of AI terminology." />
+    <title>AI // DICTIONARY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="wordmark" href="index.html">AI-SYSTEMS/README</a>
+      <nav aria-label="Dictionary navigation"><a href="index.html">FIELD GUIDE</a><a href="#dictionary">TERMS</a><a href="#abbreviations">ABBREVIATIONS</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[ THEME ]</button>
+    </header>
+    <main id="dictionary" class="dictionary-shell">
+      <aside class="dictionary-aside">
+        <p class="panel-label">/ REFERENCE</p>
+        <p class="doc-file">dictionary.md</p>
+        <a class="back-link" href="index.html">← field guide</a>
+        <p class="dictionary-count"><span id="term-count">0</span> ENTRIES</p>
+        <p class="status-note">Search, then filter by discipline.</p>
+      </aside>
+      <section class="dictionary-main">
+        <header class="dictionary-hero">
+          <p class="eyebrow">[ AI-SYSTEMS / REFERENCE MANUAL ]</p>
+          <h1>THE<br /><em>AI</em> DICTIONARY</h1>
+          <p>A practical reference for the terminology, abbreviations, and phrases behind modern AI systems.</p>
+        </header>
+        <div class="dictionary-controls">
+          <label for="term-search">$ find --term</label>
+          <input id="term-search" type="search" placeholder="e.g. RAG, tokenizer, temperature, GPU" autocomplete="off" />
+          <div id="category-filter" class="category-filter" aria-label="Filter terms by category"></div>
+        </div>
+        <div id="abbreviations" class="dictionary-note"><span>HOW TO READ</span> Entries include common abbreviations and plain-English explanations. Search accepts either form, for example <b>RLHF</b> or <b>reinforcement learning from human feedback</b>.</div>
+        <div id="dictionary-list" class="dictionary-list" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer><span>AI-SYSTEMS/README</span><span>REFERENCE MANUAL // v1.0</span><span>TERMS CHANGE; PRINCIPLES LAST</span></footer>
+    <script src="dictionary.js"></script>
+  </body>
+</html>

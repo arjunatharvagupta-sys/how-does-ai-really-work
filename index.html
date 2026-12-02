@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A field guide to how AI really works." />
+    <title>AI // FIELD GUIDE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#top">AI-SYSTEMS/README</a>
+      <nav aria-label="Page navigation">
+        <a href="#overview">OVERVIEW</a>
+        <a href="#mechanics">MECHANICS</a>
+        <a href="#hardware">HARDWARE</a>
+        <a href="#limits">LIMITS</a>
+        <a href="dictionary.html">DICTIONARY</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme">[ THEME ]</button>
+    </header>
+
+    <main id="top" class="shell">
+      <aside class="index-panel" aria-label="Section index">
+        <p class="panel-label">/ INDEX</p>
+        <ol>
+          <li><a href="#overview">00 / overview</a></li>
+          <li><a href="#tokens">01 / tokens</a></li>
+          <li><a href="#parameters">02 / parameters</a></li>
+          <li><a href="#training">03 / training</a></li>
+          <li><a href="#inference">04 / inference</a></li>
+          <li><a href="#hardware">05 / hardware</a></li>
+          <li><a href="#limits">06 / limits</a></li>
+        </ol>
+        <div class="index-foot">
+          <span>BUILD: 001</span>
+          <span>READ TIME: 09 MIN</span>
+        </div>
+      </aside>
+
+      <div class="content">
+        <section id="overview" class="hero section">
+          <p class="eyebrow">[ FIELD GUIDE / 2026 ]</p>
+          <h1>HOW AI<br /><em>REALLY</em> WORKS</h1>
+          <p class="lede">A plain-language look inside the systems behind generative AI: the data, the math, the chips, and the failure modes.</p>
+          <a class="command-link" href="#tokens">$ start --from=tokens <span>↘</span></a>
+          <div class="system-line" aria-label="AI system overview">
+            <span>DATA</span><b>→</b><span>TRAINING</span><b>→</b><span>MODEL</span><b>→</b><span>PROMPT</span><b>→</b><span>RESPONSE</span>
+          </div>
+        </section>
+
+        <section id="mechanics" class="section intro-grid">
+          <div>
+            <p class="section-kicker">00 / FIRST PRINCIPLE</p>
+            <h2>AI is a<br />prediction engine.</h2>
+          </div>
+          <div class="body-copy">
+            <p>Language models do not retrieve finished answers from a hidden database. Given what came before, they estimate which small piece of text is most likely to come next.</p>
+            <p>The surprising part is scale: models learn these patterns from vast amounts of data, then repeat the prediction step extremely quickly.</p>
+            <p class="callout">NOT MAGIC: a trained mathematical system producing likely continuations.</p>
+            <a class="detail-link" href="topic.html?topic=overview">$ open overview.md <span>↗</span></a>
+          </div>
+        </section>
+
+        <section id="tokens" class="section bordered">
+          <div class="section-head">
+            <p class="section-kicker">01 / TOKENS</p>
+            <p class="section-meta">INPUT FORMAT: DISCRETE UNITS</p>
+          </div>
+          <h2>Text, broken into pieces.</h2>
+          <p class="section-copy">A model does not see words the way you do. It sees tokens: chunks of text mapped to numbers. A common word may be one token; a rare word, emoji, or code snippet may be several.</p>
+          <div class="tool-box">
+            <div class="tool-title"><span>$ ./tokenize</span><span id="token-count">0 TOKENS</span></div>
+            <label class="sr-only" for="token-input">Text to tokenize</label>
+            <textarea id="token-input" rows="2">AI turns text into probabilities.</textarea>
+            <div id="token-output" class="token-output" aria-live="polite"></div>
+          </div>
+          <p class="footnote">Why it matters: token count influences cost, speed, and how much information fits inside a model's context window.</p>
+          <a class="detail-link" href="topic.html?topic=tokens">$ open tokens.md <span>↗</span></a>
+        </section>
+
+        <section id="parameters" class="section split bordered">
+          <div>
+            <p class="section-kicker">02 / PARAMETERS</p>
+            <h2>The adjustable<br />numbers inside.</h2>
+          </div>
+          <div class="body-copy">
+            <p>A neural network is a stack of mathematical operations. Its parameters are the billions or trillions of numerical settings that get adjusted during training.</p>
+            <p>They are not little files containing individual facts. Think of them as an enormous landscape of tiny knobs that collectively shape what the model tends to predict.</p>
+            <div class="matrix" aria-label="Illustrative parameter matrix">
+              <span>+0.17</span><span>−1.02</span><span>+0.04</span><span>+2.81</span>
+              <span>−0.63</span><span>+0.38</span><span>+1.41</span><span>−0.09</span>
+              <span>+0.22</span><span>+0.91</span><span>−2.11</span><span>+0.57</span>
+            </div>
+            <a class="detail-link" href="topic.html?topic=parameters">$ inspect parameters.md <span>↗</span></a>
+          </div>
+        </section>
+
+        <section id="training" class="section bordered">
+          <div class="section-head">
+            <p class="section-kicker">03 / TRAINING</p>
+            <p class="section-meta">MODE: LEARNING</p>
+          </div>
+          <h2>Practice, correction, repeat.</h2>
+          <div class="training-grid">
+            <div class="training-copy">
+              <p>During training, a model sees part of a sequence, predicts what follows, measures how wrong it was, and nudges its parameters. This happens again and again across a huge dataset.</p>
+              <p>After broad pretraining, models are often tuned with curated examples and human preferences so they follow instructions more usefully.</p>
+            </div>
+            <ol class="process-list">
+              <li><span>01</span> Read a sequence of tokens</li>
+              <li><span>02</span> Predict the next token</li>
+              <li><span>03</span> Measure prediction error</li>
+              <li><span>04</span> Adjust parameters slightly</li>
+              <li><span>05</span> Repeat at enormous scale</li>
+            </ol>
+          </div>
+          <div class="data-note"><span>DATA NOTE</span> Training data is selected, filtered, deduplicated, and shaped by human choices. Its gaps and biases can become model behavior.</div>
+          <a class="detail-link" href="topic.html?topic=training">$ read training.md <span>↗</span></a>
+        </section>
+
+        <section id="inference" class="section bordered">
+          <div class="section-head">
+            <p class="section-kicker">04 / INFERENCE</p>
+            <p class="section-meta">MODE: GENERATING</p>
+          </div>
+          <h2>Once trained, it runs.</h2>
+          <p class="section-copy">Inference is the act of using a trained model. Your prompt is turned into tokens, the model scores possible next tokens, selects one, appends it, and repeats.</p>
+          <div class="inference-terminal">
+            <div class="terminal-bar"><span>inference.log</span><span>LIVE</span></div>
+            <p><span class="muted">PROMPT&nbsp;&nbsp;&nbsp;&nbsp;</span>why do GPUs help AI?</p>
+            <p><span class="muted">NEXT TOKEN</span> because</p>
+            <div class="probability-list">
+              <div><span>because</span><i style="--value: 82%"></i><b>0.41</b></div>
+              <div><span>they</span><i style="--value: 53%"></i><b>0.27</b></div>
+              <div><span>GPUs</span><i style="--value: 27%"></i><b>0.14</b></div>
+              <div><span>the</span><i style="--value: 18%"></i><b>0.09</b></div>
+            </div>
+          </div>
+          <div class="range-row">
+            <label for="temperature">SAMPLING / RANDOMNESS: <output id="temperature-value">0.7</output></label>
+            <input id="temperature" type="range" min="0" max="1.5" step="0.1" value="0.7" />
+            <p id="temperature-copy">Balanced: mostly likely choices, with room for variety.</p>
+          </div>
+          <a class="detail-link" href="topic.html?topic=inference">$ run inference.md <span>↗</span></a>
+        </section>
+
+        <section id="hardware" class="section bordered">
+          <div class="section-head">
+            <p class="section-kicker">05 / HARDWARE</p>
+            <p class="section-meta">QUESTION: WHY GPUs?</p>
+          </div>
+          <h2>Thousands of small calculations,<br />at the same time.</h2>
+          <div class="hardware-grid">
+            <div class="body-copy"><p>Neural networks perform huge volumes of similar matrix math. A CPU has a small number of powerful, flexible cores. A GPU has many simpler cores that can work on lots of similar calculations in parallel.</p><p>For AI, memory bandwidth is just as important: moving model data quickly between memory and compute units is a major bottleneck.</p></div>
+            <div class="chip-compare" aria-label="CPU GPU and accelerator comparison">
+              <div><span>CPU</span><i class="chip-bar cpu"></i><small>few flexible cores</small></div>
+              <div><span>GPU</span><i class="chip-bar gpu"></i><small>many parallel cores</small></div>
+              <div><span>ACCELERATOR</span><i class="chip-bar tpu"></i><small>specialized AI math</small></div>
+            </div>
+          </div>
+          <a class="detail-link" href="topic.html?topic=hardware">$ inspect hardware.md <span>↗</span></a>
+        </section>
+
+        <section id="limits" class="section limits bordered">
+          <div>
+            <p class="section-kicker">06 / LIMITS</p>
+            <h2>Plausible is not<br />the same as true.</h2>
+          </div>
+          <div class="body-copy">
+            <p>A model is rewarded for generating likely continuations, not for independently verifying each claim. This is why it can sound articulate, certain, and wrong.</p>
+            <ul class="plain-list">
+              <li><b>HALLUCINATIONS</b><span>plausible but false outputs</span></li>
+              <li><b>CONTEXT LIMITS</b><span>only a finite amount fits at once</span></li>
+              <li><b>STALE KNOWLEDGE</b><span>weights are not live internet access</span></li>
+              <li><b>DATA BIAS</b><span>patterns in data can become patterns in output</span></li>
+            </ul>
+            <a class="detail-link" href="topic.html?topic=limits">$ read limits.md <span>↗</span></a>
+          </div>
+        </section>
+
+        <section class="section ending">
+          <p class="section-kicker">/ END OF FILE</p>
+          <h2>AI turns tokens into probabilities, then probabilities into output.</h2>
+          <p>Useful, powerful, and imperfect—because prediction is not the same thing as truth, memory, or understanding.</p>
+          <a class="command-link" href="#top">$ return --to=start <span>↑</span></a>
+        </section>
+        <section class="section related-section">
+          <div class="section-head">
+            <p class="section-kicker">/ RELATED SYSTEMS</p>
+            <p class="section-meta">ADJACENT METHODS + TOOLS</p>
+          </div>
+          <h2>More than language models.</h2>
+          <p class="section-copy">The same ideas—representations, learned patterns, inference, and tools—show up across other kinds of AI systems.</p>
+          <div class="related-links">
+            <a href="topic.html?topic=vision"><span>07</span> vision.md <b>↗</b></a>
+            <a href="topic.html?topic=agents"><span>08</span> agents.md <b>↗</b></a>
+            <a href="topic.html?topic=image-video"><span>09</span> image-video.md <b>↗</b></a>
+            <a href="topic.html?topic=cli-terminal"><span>10</span> cli-terminal.md <b>↗</b></a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="status-panel" aria-label="System status">
+        <p class="panel-label">/ SYSTEM STATUS</p>
+        <dl>
+          <div><dt>MODEL</dt><dd>LANGUAGE</dd></div>
+          <div><dt>STATE</dt><dd class="online">● ONLINE</dd></div>
+          <div><dt>CONTEXT</dt><dd>FINITE</dd></div>
+          <div><dt>OUTPUT</dt><dd>TOKENS</dd></div>
+        </dl>
+        <p class="status-note">Scroll to follow the pipeline.</p>
+      </aside>
+    </main>
+    <footer><span>AI-SYSTEMS/README</span><span>EDUCATIONAL DRAFT // v0.1</span><span>NO MAGIC INCLUDED</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
