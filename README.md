@@ -25,7 +25,7 @@ Each chapter is four sections: a plain-language explanation, the mechanism behin
 ## Three ways in
 
 - **`index.html`** — the full guide, scrollable, with the two interactive demos inline.
-- **`topic.html`** — a single-chapter reader (`topic.html#tokens`), for linking someone straight to one idea.
+- **`topic.html`** — a single-chapter reader (`topic.html?topic=tokens`), for linking someone straight to one idea.
 - **`dictionary.html`** — the glossary: every term used in the guide, grouped by area, with the one-line definition and its expansion.
 
 ## The two demos
